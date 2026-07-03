@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA 考核作業自動化系統 — 作品集</title>
+<style>
+  :root{
+    --bg:#0f172a;--bg-soft:#1e293b;--card:#ffffff;--ink:#1e293b;--ink-soft:#475569;
+    --ink-mute:#94a3b8;--line:#e2e8f0;--brand:#2563eb;--brand-2:#0ea5e9;--accent:#f59e0b;
+    --green:#16a34a;--page:#f1f5f9;--radius:16px;--shadow:0 10px 30px -12px rgba(15,23,42,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Noto Sans CJK TC",-apple-system,"Segoe UI",sans-serif;
+    background:var(--page);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px;}
+  section{padding:64px 0;}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--brand);text-transform:uppercase;margin-bottom:14px;}
+  h2.title{font-size:30px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px;}
+  h2.title .bar{display:block;width:46px;height:4px;border-radius:4px;background:var(--brand);margin-top:14px;}
+  .lead{color:var(--ink-soft);font-size:16px;max-width:680px;}
+  .hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(14,165,233,.35),transparent),radial-gradient(900px 500px at 0% 110%,rgba(37,99,235,.35),transparent),var(--bg);color:#fff;padding:80px 0 72px;}
+  .hero .kicker{color:#7dd3fc;font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;}
+  .hero h1{font-size:44px;line-height:1.2;font-weight:900;letter-spacing:-.02em;margin:16px 0 18px;}
+  .hero p.sub{font-size:18px;color:#cbd5e1;max-width:720px;}
+  .tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#e2e8f0;}
+  .metrics{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .metric{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 18px;text-align:center;backdrop-filter:blur(4px);}
+  .metric .num{font-size:34px;font-weight:900;color:#fff;letter-spacing:-.02em;}
+  .metric .num small{font-size:16px;font-weight:700;color:#7dd3fc;margin-left:2px;}
+  .metric .lab{font-size:13px;color:#cbd5e1;margin-top:4px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+  .card h3{font-size:18px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:9px;}
+  .card p{color:var(--ink-soft);font-size:15px;}
+  .pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;}
+  .pill.before{background:#fee2e2;color:#b91c1c;}
+  .pill.after{background:#dcfce7;color:#15803d;}
+  .card ul{list-style:none;margin-top:10px;}
+  .card ul li{position:relative;padding-left:22px;margin:9px 0;color:var(--ink-soft);font-size:15px;}
+  .card ul li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:2px;background:var(--brand);}
+  .card.before ul li::before{background:#ef4444;}
+  .pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;box-shadow:var(--shadow);}
+  .step .n{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:12px;}
+  .step h4{font-size:16px;font-weight:800;margin-bottom:6px;}
+  .step p{font-size:13.5px;color:var(--ink-soft);}
+  .step .stack{margin-top:10px;font-size:12px;color:var(--brand);font-weight:700;}
+  .chal{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .chal .card h3{font-size:16px;}
+  .chal .card .tagline{font-size:12.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+  .skillrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .skill{font-size:14px;font-weight:600;padding:9px 16px;border-radius:10px;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;}
+  .impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;}
+  .icard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;box-shadow:var(--shadow);}
+  .icard .big{font-size:30px;font-weight:900;color:var(--brand);letter-spacing:-.02em;}
+  .icard .lab{font-size:13.5px;color:var(--ink-soft);margin-top:6px;}
+  .role-table{width:100%;border-collapse:collapse;margin-top:6px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+  .role-table td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top;}
+  .role-table tr:last-child td{border-bottom:none;}
+  .role-table td:first-child{font-weight:800;color:var(--ink);width:150px;background:#f8fafc;}
+  .role-table td:last-child{color:var(--ink-soft);}
+  footer{background:var(--bg);color:#94a3b8;text-align:center;padding:34px 20px;font-size:13px;}
+  footer strong{color:#e2e8f0;}
+  .section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .credential{margin-top:22px;display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.35);color:#e0f2fe;font-size:14px;font-weight:700;padding:10px 18px;border-radius:12px;}
+  .section-ai{background:linear-gradient(180deg,#eef4ff,#f1f5f9);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .flow .fcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);}
+  .flow .fcard .fn{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.08em;}
+  .flow .fcard h4{font-size:15.5px;font-weight:800;margin:8px 0 6px;}
+  .flow .fcard p{font-size:13px;color:var(--ink-soft);}
+  @media(max-width:760px){.hero h1{font-size:32px;}.metrics,.pipe,.impact-grid{grid-template-columns:1fr 1fr;}.grid-2,.chal{grid-template-columns:1fr;}.flow{grid-template-columns:1fr 1fr;}section{padding:48px 0;}}
+  @media(max-width:480px){.metrics,.impact-grid,.pipe,.flow{grid-template-columns:1fr;}}
+  @media print{body{background:#fff;}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}section{padding:30px 0;page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">專案作品集 · AI-Assisted Automation</div>
+    <h1>MA 考核作業自動化系統</h1>
+    <p class="sub">以「人 × AI 協作」模式開發：將原本人工每兩週的撈數、製表、寄信流程，打造成端到端的全自動化系統——由 HR 業務端主導、透過 AI 協作開發，並與工程部協作佈署至正式環境。</p>
+    <div class="credential">🎓 公司內部「數據科學家培訓計畫」成員　·　🤖 AI 協作開發</div>
+    <div class="tags">
+      <span class="tag">AI 協作開發</span><span class="tag">Python</span><span class="tag">SQL</span>
+      <span class="tag">Databricks / Spark</span><span class="tag">資料自動化</span>
+      <span class="tag">HR Tech</span><span class="tag">跨部門協作</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="num">8<small>張</small></div><div class="lab">整合中台資料表</div></div>
+      <div class="metric"><div class="num">12<small>項</small></div><div class="lab">考核指標運算</div></div>
+      <div class="metric"><div class="num">24<small>封</small></div><div class="lab">每期自動分眾信</div></div>
+      <div class="metric"><div class="num">4<small>種</small></div><div class="lab">分眾角色信件</div></div>
+      <div class="metric"><div class="num">雙週</div><div class="lab">自動執行頻率</div></div>
+      <div class="metric"><div class="num">0<small>次</small></div><div class="lab">年度換屆人工改參數</div></div>
+    </div>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <span class="eyebrow">專案概述</span>
+    <h2 class="title">從人工作業到全自動化<span class="bar"></span></h2>
+    <p class="lead" style="margin-bottom:26px;">此系統負責追蹤儲備幹部（MA）的考核進度：定期從資料倉儲擷取多張中台資料表，計算各項考核指標的達成率，產出視覺化報表，並自動寄送分眾通知信給四種相關角色，協助人才發展單位掌握人才培育進度。</p>
+    <div class="grid-2">
+      <div class="card before">
+        <h3><span class="pill before">Before</span>導入前：人工作業</h3>
+        <ul><li>每兩週人工手動撈取、跨表比對多來源資料</li><li>手工製作 Excel 考核進度報表與達成率</li><li>逐一撰寫並寄送不同角色的通知信件</li><li>流程耗時、易出錯，且每年換屆需人工調整參數</li></ul>
+      </div>
+      <div class="card">
+        <h3><span class="pill after">After</span>導入後：全自動化</h3>
+        <ul><li>系統自動判斷屆別、產生本期考核名單與期間</li><li>自動整合 8 張中台表、運算 12 項指標與達成率</li><li>自動產出含燈號標示的 Excel 報表並存雲端</li><li>依角色自動寄出 24 封客製化通知信，全程零人工介入</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap">
+    <span class="eyebrow">系統架構</span>
+    <h2 class="title">端到端資料處理流程<span class="bar"></span></h2>
+    <p class="lead" style="margin-bottom:26px;">一次執行，資料自動流經六個階段，從擷取到寄送全無人工介入。</p>
+    <div class="pipe">
+      <div class="step"><div class="n">1</div><h4>自動設定</h4><p>依日期自動判斷考核屆別、擷取本期名單、推算考核期間與評分基準。</p><div class="stack">日期邏輯 · 動態參數</div></div>
+      <div class="step"><div class="n">2</div><h4>資料擷取</h4><p>以 SQL 從資料倉儲擷取 8 張中台資料表，含多表 JOIN 與聚合運算。</p><div class="stack">SQL · Spark</div></div>
+      <div class="step"><div class="n">3</div><h4>指標運算</h4><p>合併多來源資料，計算 12 項考核指標的實際值、達成率與燈號分級。</p><div class="stack">pandas</div></div>
+      <div class="step"><div class="n">4</div><h4>報表產出</h4><p>自動生成含綠／黃／紅燈號、群組表頭與平均列的 Excel 進度報表。</p><div class="stack">openpyxl</div></div>
+      <div class="step"><div class="n">5</div><h4>檔案儲存</h4><p>依屆別與期次動態命名，加時間戳防覆蓋，寫入雲端儲存空間。</p><div class="stack">Cloud Volume</div></div>
+      <div class="step"><div class="n">6</div><h4>分眾寄信</h4><p>依四種角色套用不同信件模板，內嵌 HTML 報表，自動寄送 24 封通知信。</p><div class="stack">HTML Email</div></div>
+    </div>
+  </div>
+</section>
+<section class="section-ai">
+  <div class="wrap">
+    <span class="eyebrow">開發方法</span>
+    <h2 class="title">人 × AI 協作開發<span class="bar"></span></h2>
+    <p class="lead" style="margin-bottom:26px;">本專案採「AI 協作」模式開發：由我以 HR 領域知識定義需求與驗收標準，透過 AI 加速程式與 SQL 撰寫、問題排除，並主導驗證與技術決策，將構想快速落地為可上線系統。<strong>善用 AI 工具解決真實商業問題</strong>，正是本專案的核心方法與價值。</p>
+    <div class="flow">
+      <div class="fcard"><div class="fn">STEP 01</div><h4>需求定義</h4><p>以 HR 領域知識拆解業務需求，訂定 12 項考核指標與驗收標準。</p></div>
+      <div class="fcard"><div class="fn">STEP 02</div><h4>AI 協作開發</h4><p>透過與 AI 對話產出並優化程式碼與 SQL，大幅縮短開發時間。</p></div>
+      <div class="fcard"><div class="fn">STEP 03</div><h4>驗證把關</h4><p>逐段測試、比對資料正確性，確保每個數字與流程都可信賴。</p></div>
+      <div class="fcard"><div class="fn">STEP 04</div><h4>迭代決策</h4><p>面對多種技術方案主導取捨，並推動與工程部協作佈署上線。</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <span class="eyebrow">技術亮點</span>
+    <h2 class="title">解決的關鍵挑戰<span class="bar"></span></h2>
+    <p class="lead" style="margin-bottom:26px;">除了把流程自動化，更在多個環節做了讓系統「長期可用、免維護」的設計。</p>
+    <div class="chal">
+      <div class="card"><div class="tagline">Zero-maintenance</div><h3>自動年度換屆</h3><p>以日期規則自動判定當前考核屆別與期間，每年無需人工修改任何參數，系統可長期重複使用。</p></div>
+      <div class="card"><div class="tagline">Cross-environment</div><h3>跨環境佈署協作</h3><p>開發環境與正式排程環境的資料庫與檔案路徑不同，主動盤點差異並與工程部協作解決權限與路徑問題，順利上線。</p></div>
+      <div class="card"><div class="tagline">Smart rotation</div><h3>信件版本智慧輪替</h3><p>依考核週期自動切換兩種信件版本（含問卷版／純進度版），確保每期收件人收到正確內容。</p></div>
+      <div class="card"><div class="tagline">Data accuracy</div><h3>資料正確性把關</h3><p>處理日期半開區間、型別轉換、資料去重等細節，避免邊界日資料遺漏或數字失準。</p></div>
+      <div class="card"><div class="tagline">Dynamic scoring</div><h3>動態燈號評分邏輯</h3><p>依考核前期／後期自動切換評分基準（比同儕平均 vs. 比目標達成率），Excel 與信件燈號邏輯一致。</p></div>
+      <div class="card"><div class="tagline">Reliability</div><h3>穩定寄送機制</h3><p>採內部寄信模組免除權杖問題，並針對寄件行為做防呆設計，確保大量分眾信件穩定送達。</p></div>
+    </div>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap">
+    <span class="eyebrow">運用技能</span>
+    <h2 class="title">技術與工具<span class="bar"></span></h2>
+    <div class="skillrow" style="margin-top:16px;">
+      <span class="skill">AI 協作開發</span><span class="skill">Prompt 工程 / 需求拆解</span>
+      <span class="skill">Python</span><span class="skill">pandas 資料處理</span>
+      <span class="skill">openpyxl 報表產出</span><span class="skill">SQL（多表 JOIN／聚合）</span>
+      <span class="skill">Databricks / Spark</span><span class="skill">HTML Email 排版</span>
+      <span class="skill">資料視覺化</span><span class="skill">自動化流程設計</span>
+      <span class="skill">版本控管 Git</span><span class="skill">跨部門需求溝通</span>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <span class="eyebrow">專案成果</span>
+    <h2 class="title">帶來的價值<span class="bar"></span></h2>
+    <div class="impact-grid">
+      <div class="icard"><div class="big">1.5<span style="font-size:16px;"> 小時</span></div><div class="lab">每期節省之人工工時</div></div>
+      <div class="icard"><div class="big">≈ 15<span style="font-size:16px;"> 小時</span></div><div class="lab">每年累計節省工時<br>（約 10 期 × 1.5 小時）</div></div>
+      <div class="icard"><div class="big">100%</div><div class="lab">流程自動化<br>排程自動執行、零人工介入</div></div>
+    </div>
+    <p class="lead" style="margin-top:24px;">除了節省人力，自動化也大幅提升報表產出的<strong>一致性與準確性</strong>，消除人工作業的漏抄、錯寄風險；系統化設計讓專案<strong>可年度重複使用、易於交接維護</strong>，長期效益持續累積。</p>
+  </div>
+</section>
+<section class="section-alt">
+  <div class="wrap">
+    <span class="eyebrow">我的角色</span>
+    <h2 class="title">專案定位與協作<span class="bar"></span></h2>
+    <table class="role-table">
+      <tr><td>專案角色</td><td>專案主導與獨立開發（業務需求端）——從需求發想、系統設計、程式開發到驗證測試全程負責。</td></tr>
+      <tr><td>背景亮點</td><td>非工程背景，公司內部「數據科學家培訓計畫」成員；以 AI 協作模式將 HR 領域知識轉化為一套上線運行的自動化系統。</td></tr>
+      <tr><td>開發模式</td><td>採「人 × AI 協作」開發——主導需求定義、驗證把關與技術決策，善用 AI 工具加速程式開發與問題排除。</td></tr>
+      <tr><td>跨部門協作</td><td>與工程部協作處理正式環境的權限與佈署差異；與排程單位協作完成自動化排程上線。</td></tr>
+      <tr><td>交付與維運</td><td>建立完整交接文件與環境差異備忘，確保系統可長期維護與知識傳承。</td></tr>
+    </table>
+  </div>
+</section>
+<footer>
+  <p><strong>MA 考核作業自動化系統</strong> · 專案作品集</p>
+  <p style="margin-top:6px;">內容已去識別化，僅呈現架構與技術能力，未含任何內部機敏資訊。</p>
+</footer>
+</body>
+</html>
